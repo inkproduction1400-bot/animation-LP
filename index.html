@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logo Animation Gallery</title>
+
+  <!-- ✅ 正しいTailwind CDN（CSSではなくscript） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* もしTailwindが読み込めなかった場合の保険（中央寄せ＆カード体裁） */
+    .fallback-center { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .fallback-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .fallback-card { background: #fff; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,.1); display: inline-flex; align-items:center; justify-content:center; }
+    .hero-bg { background: linear-gradient(120deg,#8b5cf6,#3b82f6,#ec4899); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+    @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes spinLogo{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    .logo-card{transition:transform .3s, box-shadow .3s}
+    .logo-card:hover{transform:scale(1.05); box-shadow:0 15px 30px rgba(0,0,0,.2)}
+    .logo-animate:hover img{animation:spinLogo 1s linear infinite}
+    /* 動画をカード枠内でにじまないように収める */
+    .logo-video{ width:6rem; height:6rem; object-fit:contain; }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Hero -->
+  <section class="hero-bg text-white py-24 text-center">
+    <h1 class="text-5xl font-extrabold mb-4">Logo Animation Gallery</h1>
+    <p class="text-xl mb-8">魅力的でお洒落なロゴアニメーションを一堂に集めました</p>
+    <a href="#gallery" class="bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-200 transition">ギャラリーを見る</a>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto text-center fallback-center">
+      <h2 class="text-4xl font-bold mb-12">Animation Gallery</h2>
+
+      <!-- ✅ 完全中央寄せ（Tailwind）＋ フォールバックflex -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 place-items-center fallback-grid">
+
+        <!-- ✅ MP4ロゴ（クリックで拡大モーダル） -->
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ1.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ1.mp4" type="video/mp4">
+          </video>
+        </button>
+
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ2.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ2.mp4" type="video/mp4">
+          </video>
+        </button>
+
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ1.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ3.mp4" type="video/mp4">
+          </video>
+        </button>
+
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ1.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ4.mp4" type="video/mp4">
+          </video>
+        </button>
+
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ1.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ5.mp4" type="video/mp4">
+          </video>
+        </button>
+
+        <button class="logo-card bg-white p-6 rounded-xl shadow-md flex items-center justify-center fallback-card cursor-pointer"
+                onclick="openModal('videos/コンポ1.mp4')" aria-label="ロゴを拡大表示">
+          <video class="logo-video" muted playsinline preload="metadata">
+            <source src="videos/コンポ1.mp4" type="video/mp4">
+          </video>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ モーダル（最初は非表示） -->
+  <div id="videoModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50">
+    <div class="w-full h-full flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="relative w-full max-w-4xl">
+        <!-- 閉じるボタン -->
+        <button class="absolute -top-10 right-0 text-white text-3xl leading-none" onclick="closeModal()" aria-label="閉じる">&times;</button>
+        <!-- 大きな動画 -->
+        <video id="modalVideo" class="w-full rounded-xl shadow-2xl bg-black" controls autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-12">特徴</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div><h3 class="text-2xl font-semibold mb-4">高品質</h3><p>プロ仕様のアニメーションを収録。滑らかで印象的な動きを実現。</p></div>
+        <div><h3 class="text-2xl font-semibold mb-4">多種多様</h3><p>業種や用途に合わせて選べる多彩なロゴアニメーション。</p></div>
+        <div><h3 class="text-2xl font-semibold mb-4">簡単導入</h3><p>Webサイトや動画にすぐに使える簡単な導入フロー。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-center">
+    <h2 class="text-4xl font-bold mb-6">全てのアニメーションをチェック</h2>
+    <a href="#" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold hover:bg-gray-200 transition">今すぐ見る</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-gray-800 text-white text-center">
+    <p>&copy; 2025 Logo Animation Gallery. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 動作スクリプト：サムネはホバー再生、クリックで拡大モーダル -->
+  <script>
+    // サムネイルはホバーで再生/停止
+    document.querySelectorAll('video.logo-video').forEach(v=>{
+      v.addEventListener('mouseenter', ()=> v.play());
+      v.addEventListener('mouseleave', ()=> v.pause());
+    });
+
+    // モーダル開閉
+    function openModal(src){
+      const modal = document.getElementById('videoModal');
+      const video = document.getElementById('modalVideo');
+      video.src = src;
+      modal.classList.remove('hidden');
+      // iOS対策：明示再生
+      const playPromise = video.play();
+      if (playPromise !== undefined) { playPromise.catch(()=>{}); }
+      // ESCキーで閉じる
+      document.addEventListener('keydown', escHandler);
+    }
+
+    function closeModal(){
+      const modal = document.getElementById('videoModal');
+      const video = document.getElementById('modalVideo');
+      video.pause();
+      video.src = ""; // 解放
+      modal.classList.add('hidden');
+      document.removeEventListener('keydown', escHandler);
+    }
+
+    function escHandler(e){ if(e.key === 'Escape') closeModal(); }
+
+    // 背景クリックでも閉じる
+    document.getElementById('videoModal').addEventListener('click', (e)=>{
+      if(e.target.id === 'videoModal') closeModal();
+    });
+  </script>
+</body>
+</html>
